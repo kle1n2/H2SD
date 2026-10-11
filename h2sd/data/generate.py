@@ -4,9 +4,9 @@ import argparse
 from pathlib import Path
 from typing import Any
 
-from hhsd.data.io import sha256_file, write_json, write_jsonl
-from hhsd.data.schema import validate_raw_record, write_test_parquet
-from hhsd.tasks import get_task
+from h2sd.data.io import sha256_file, write_json, write_jsonl
+from h2sd.data.schema import validate_raw_record, write_test_parquet
+from h2sd.tasks import get_task
 
 
 def _generator_settings(task: str) -> dict[str, Any]:

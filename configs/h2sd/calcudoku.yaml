@@ -1,0 +1,9 @@
+{
+  "task": "calcudoku",
+  "train_batch_size": 8,
+  "ppo_mini_batch_size": 8,
+  "rephrase_system_prompt": "h2sd/prompts/rephrase/calcudoku_system.txt",
+  "rephrase_user_template": "h2sd/prompts/rephrase/user_template.txt",
+  "teacher_hint_system_prompt": "h2sd/prompts/self_teacher/calcudoku_system.txt",
+  "teacher_hint_user_template": "h2sd/prompts/self_teacher/calcudoku_user.txt"
+}

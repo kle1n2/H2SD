@@ -25,11 +25,11 @@ optional-dependencies = {train = {file = ["requirements/base.txt"]}}
 
 [tool.setuptools.packages.find]
 where = ["."]
-include = ["hhsd*", "verl*"]
+include = ["h2sd*", "verl*"]
 
 [tool.setuptools.package-data]
 verl = ["py.typed", "version/*", "trainer/config/*.yaml", "trainer/config/**/*.yaml"]
-hhsd = ["**/*.txt", "**/*.yaml"]
+h2sd = ["**/*.txt", "**/*.yaml"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

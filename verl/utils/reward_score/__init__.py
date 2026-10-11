@@ -6,10 +6,10 @@
 #
 #     http://www.apache.org/licenses/LICENSE-2.0
 #
-"""HHSD reward routing.
+"""H2SD reward routing.
 
 The task families shipped by this repository are public reward targets.  The
-actual verifier implementations live in :mod:`hhsd.tasks` and are shared by
+actual verifier implementations live in :mod:`h2sd.tasks` and are shared by
 dataset generation, hint filtering, training, and evaluation.
 """
 
@@ -23,7 +23,7 @@ def default_compute_score(
     extra_info=None,
     **_kwargs,
 ):
-    from hhsd.tasks import compute_score
+    from h2sd.tasks import compute_score
 
     return compute_score(
         data_source=str(data_source),

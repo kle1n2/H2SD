@@ -100,5 +100,5 @@ def test_readme_documents_environment_and_scripts() -> None:
     assert "Hybrid Hindsight Self-Distillation" in readme
     assert "conda env create -f environment.yml" in readme
     assert "scripts/prepare_data.sh" in readme
-    assert "scripts/train_hhsd.sh" in readme
-    assert "scripts/evaluate_hhsd.sh" in readme
+    assert "scripts/train_h2sd.sh" in readme
+    assert "scripts/evaluate_h2sd.sh" in readme

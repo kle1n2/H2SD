@@ -28,6 +28,6 @@ are informational and do not replace the corresponding license texts.
 Files derived from either project retain their existing copyright and license
 headers where present. H2SD-specific additions are licensed under Apache-2.0.
 
-The math answer normalization and verification helpers in `hhsd/tasks/math_normalize.py`
-and `hhsd/tasks/math_verifier.py` are adapted from VERL and the EleutherAI
+The math answer normalization and verification helpers in `h2sd/tasks/math_normalize.py`
+and `h2sd/tasks/math_verifier.py` are adapted from VERL and the EleutherAI
 lm-evaluation-harness under Apache-2.0. Copyright headers are retained.

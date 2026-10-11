@@ -1,17 +1,48 @@
 # H²SD: Hybrid Hindsight Self-Distillation
 
-[中文说明](README_zh.md)
+[Paper](https://arxiv.org/abs/2607.18955) · [中文说明](README_zh.md)
 
-H²SD trains Sudoku, Calcudoku, Arrow Maze, and mathematical reasoning models.
-The repository contains source code and configuration files. Datasets, generated
-hints, and model weights are prepared separately.
+**Qiye Cai**, **Yichuan Ma**, Peiji Li, Yongkang Chen, Qipeng Guo,
+Yicheng Zou, Linyang Li, Xiaocheng Feng, Bing Qin
 
-## Environment
+[Overview](#overview) · [Getting Started](#getting-started) · [Citation](#citation)
+
+## Overview
+
+**H²SD (Hybrid Hindsight Self-Distillation)** improves reasoning by giving a
+self-teacher different roles after success and failure. A single outcome reward
+says whether a response is correct, but provides little guidance about the
+individual reasoning tokens. H²SD uses that outcome to choose both the teacher's
+privileged context and the student's update:
+
+- **Successful responses:** the verified student response and a rephrasing
+  instruction form the teacher context. Teacher probabilities refine token-level
+  credit assignment by adjusting update magnitudes while preserving the
+  reward-determined direction. The teacher scores the original tokens; it does
+  not generate a replacement response.
+- **Failed responses:** a verifier-checked reference hint conditions the teacher,
+  and reverse-KL distillation supplies corrective distributional guidance.
+
+![H²SD framework: successful trajectories receive token-level credit assignment; failed trajectories receive hint-conditioned reverse-KL guidance.](figs/h2sd-overview.png)
+
+The [paper](https://arxiv.org/abs/2607.18955) evaluates Qwen3-30B-A3B-Instruct-2507
+on Sudoku, Calcudoku, and Arrow Maze, reporting the strongest overall accuracy
+among the compared RLVR and self-distillation methods. This repository implements
+the two-branch training pipeline and also provides mathematical reasoning data
+preparation and evaluation. Datasets, generated hints, and model weights are
+prepared separately.
+
+## Getting Started
+
+### Environment Setup
 
 Use Python 3.12.12, CUDA 12.8, PyTorch 2.8.0, Transformers 4.56.1,
 SGLang 0.5.2, and Ray 2.53.0. Run commands from the repository root.
 
 ```bash
+git clone https://github.com/kle1n2/H2SD.git
+cd H2SD
+
 conda env create -f environment.yml
 conda activate h2sd
 python -m pip install -e '.[train]' -r requirements/gpu-cu128.txt
@@ -22,7 +53,7 @@ python -m pip check
 FlashAttention requires the CUDA toolkit and a C/C++ compiler. For CPU data
 preparation and hint generation, install `python -m pip install -e .` instead.
 
-## Prepare datasets
+### Prepare Datasets
 
 ```bash
 export DATA_ROOT="$PWD/generated-data"
@@ -44,14 +75,14 @@ hints pass verification, the final training set contains the same 1,500 problems
 Logic families balance sizes and difficulty settings; indivisible counts differ
 by at most one within a size. Sudoku uses easy/medium/hard clue counts of
 18/15/12 for 6×6 and 32/28/24 for 8×8. Splits are disjoint.
-To choose other counts, use `python -m hhsd.data.generate --task sudoku
+To choose other counts, use `python -m h2sd.data.generate --task sudoku
 --output-root "$DATA_ROOT" --seed 42 --train-count 1500 --test-count 800`.
 
 Math training reads the official [BytedTsinghua-SIA/DAPO-Math-17k](https://huggingface.co/datasets/BytedTsinghua-SIA/DAPO-Math-17k) dataset, deduplicates questions, and generates verified hints. The three evaluation datasets are retrieved separately through Hugging Face. To use
 existing files instead:
 
 ```bash
-python -m hhsd.data.prepare_math --output-root "$DATA_ROOT" \
+python -m h2sd.data.prepare_math --output-root "$DATA_ROOT" \
   --source-root /path/to/math-sources
 ```
 
@@ -70,7 +101,7 @@ Each family writes `raw/train.jsonl`, `raw/test.jsonl`, `test.parquet`, and
 writes the three individual files under `math/val_benchmarks/`.
 Existing outputs are protected; use a new directory or explicitly pass `--force`.
 
-## Generate verified training hints
+### Generate Verified Training Hints
 
 ```bash
 export HINT_API_BASE_URL=https://your-provider.example/v1
@@ -78,7 +109,7 @@ export HINT_API_KEY=your-api-key
 export HINT_MODEL=kimi-k2.6
 
 for task in sudoku calcudoku arrowmaze math; do
-  python -m hhsd.hints.generate --task "$task" --data-root "$DATA_ROOT"
+  python -m h2sd.hints.generate --task "$task" --data-root "$DATA_ROOT"
 done
 ```
 
@@ -101,14 +132,14 @@ training set. Changes to questions, prompts, or settings require a new root
 or `--no-resume`.
 
 ```bash
-python -m hhsd.data.validate --task all --data-root "$DATA_ROOT" --verify-hints
+python -m h2sd.data.validate --task all --data-root "$DATA_ROOT" --verify-hints
 ```
 
-## Train
+### Training
 
 ```bash
 export MODEL_PATH=/path/to/Qwen3-30B-A3B-Instruct-2507
-bash scripts/train_hhsd.sh --task sudoku --model-path "$MODEL_PATH" \
+bash scripts/train_h2sd.sh --task sudoku --model-path "$MODEL_PATH" \
   --data-root "$DATA_ROOT" --output-root "$PWD/outputs" --n-gpus 8
 ```
 
@@ -144,13 +175,13 @@ For a one-step smoke run append:
 --override trainer.test_freq=1 --override trainer.save_freq=1
 ```
 
-## Evaluate or resume
+### Evaluation and Resume
 
 Native checkpoints are under `outputs/<task>/<run-id>/checkpoints/global_step_N/`.
 Choose a checkpoint using the greedy validation scores recorded during training.
 
 ```bash
-bash scripts/evaluate_hhsd.sh --task sudoku --model-path "$MODEL_PATH" \
+bash scripts/evaluate_h2sd.sh --task sudoku --model-path "$MODEL_PATH" \
   --resume-from /path/to/checkpoints/global_step_10 \
   --data-root "$DATA_ROOT" --output-root "$PWD/outputs/eval" --n-gpus 8
 ```
@@ -162,16 +193,38 @@ The verifier reports acceptance rates separately for the three math benchmarks.
 Evaluation performs no model updates. Use the same initial model and parallel
 layout when loading native checkpoints. Resume training with `--resume-from`
 and keep `--model-path` pointed at the initial model to preserve the teacher.
-Set `HHSD_RUN_ID` to reuse a run directory.
+Set `H2SD_RUN_ID` to reuse a run directory.
 
 The native `actor/huggingface/` directory contains configuration/tokenizer files,
 not merged weights. To save full Hugging Face exports, add
 `--override 'actor_rollout_ref.actor.checkpoint.save_contents=[model,optimizer,extra,hf_model]'`.
 To limit disk use, override `trainer.max_actor_ckpt_to_keep`.
 
-## Checks
+### Checks
 
 ```bash
 python -m pytest tests
-bash -n scripts/train_hhsd.sh scripts/prepare_data.sh scripts/evaluate_hhsd.sh
+bash -n scripts/train_h2sd.sh scripts/prepare_data.sh scripts/evaluate_h2sd.sh
 ```
+
+## Citation
+
+If you use H²SD in your research, please cite our paper:
+
+```bibtex
+@article{cai2026h2sd,
+  title={H$^2$SD: Hybrid Hindsight Self-Distillation},
+  author={Cai, Qiye and Ma, Yichuan and Li, Peiji and Chen, Yongkang and Guo, Qipeng and Zou, Yicheng and Li, Linyang and Feng, Xiaocheng and Qin, Bing},
+  journal={arXiv preprint arXiv:2607.18955},
+  year={2026},
+  eprint={2607.18955},
+  archivePrefix={arXiv},
+  primaryClass={cs.LG},
+  url={https://arxiv.org/abs/2607.18955}
+}
+```
+
+## License
+
+The code is released under Apache-2.0. See [LICENSE](LICENSE), [NOTICE](NOTICE),
+and [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) for third-party attribution.

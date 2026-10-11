@@ -382,7 +382,7 @@ class AgentLoopWorker:
             self.tokenizer.chat_template = self.config.actor_rollout_ref.model.custom_chat_template
 
         if self.config.reward_model.use_reward_loop:
-            raise ValueError("HHSD uses the local task verifiers; reward_model.use_reward_loop must be false.")
+            raise ValueError("H2SD uses the local task verifiers; reward_model.use_reward_loop must be false.")
         self.use_reward_loop = False
 
         trace_config = self.config.actor_rollout_ref.rollout.get("trace", {})
@@ -846,7 +846,7 @@ class AgentLoopManager:
         self.reward_model_manager = None
         self.reward_router_address = None
         if self.config.reward_model.enable and self.config.reward_model.enable_resource_pool:
-            raise ValueError("HHSD does not support a separate reward-model resource pool.")
+            raise ValueError("H2SD does not support a separate reward-model resource pool.")
 
         # for recipe to change
         if not hasattr(self, "rollout_replica_class"):

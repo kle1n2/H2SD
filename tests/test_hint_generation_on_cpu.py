@@ -9,10 +9,10 @@ import httpx
 import pandas as pd
 import pytest
 
-from hhsd.data.generate import generate_dataset
-from hhsd.data.io import read_jsonl
-from hhsd.hints.client import OpenAIChatClient, OpenAIClientConfig
-from hhsd.hints.generate import HintGenerationConfig, run_hint_generation
+from h2sd.data.generate import generate_dataset
+from h2sd.data.io import read_jsonl
+from h2sd.hints.client import OpenAIChatClient, OpenAIClientConfig
+from h2sd.hints.generate import HintGenerationConfig, run_hint_generation
 
 
 class FakeHintClient:

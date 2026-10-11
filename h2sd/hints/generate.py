@@ -8,10 +8,10 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
-from hhsd.data.io import append_jsonl, read_jsonl, sha256_file, sha256_text, write_json
-from hhsd.data.schema import validate_raw_record, write_train_parquet
-from hhsd.hints.client import OpenAIChatClient, OpenAIClientConfig
-from hhsd.tasks import TaskAdapter, get_task
+from h2sd.data.io import append_jsonl, read_jsonl, sha256_file, sha256_text, write_json
+from h2sd.data.schema import validate_raw_record, write_train_parquet
+from h2sd.hints.client import OpenAIChatClient, OpenAIClientConfig
+from h2sd.tasks import TaskAdapter, get_task
 
 
 @dataclass(frozen=True)

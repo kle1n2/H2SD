@@ -3,10 +3,10 @@ from pathlib import Path
 import pandas as pd
 import pytest
 
-from hhsd.data.io import write_jsonl
-from hhsd.data.prepare_math import normalize_row, prepare_math
-from hhsd.data.validate import validate_dataset
-from hhsd.tasks import compute_score
+from h2sd.data.io import write_jsonl
+from h2sd.data.prepare_math import normalize_row, prepare_math
+from h2sd.data.validate import validate_dataset
+from h2sd.tasks import compute_score
 
 
 @pytest.mark.parametrize("response", ["Reasoning\nAnswer: 0.5", r"Reasoning \boxed{\frac{1}{2}}"])

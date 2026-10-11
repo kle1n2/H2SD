@@ -15,12 +15,12 @@ import pytest
 from hydra import compose, initialize_config_dir
 from omegaconf import OmegaConf
 
-from hhsd.data.io import write_jsonl
-from hhsd.data.schema import build_parquet_row, write_parquet
-from hhsd.data.validate import validate_dataset
-from hhsd.hints.client import OpenAIChatClient, OpenAIClientConfig
-from hhsd.hints.generate import HintGenerationConfig, run_hint_generation
-from hhsd.tasks import get_task
+from h2sd.data.io import write_jsonl
+from h2sd.data.schema import build_parquet_row, write_parquet
+from h2sd.data.validate import validate_dataset
+from h2sd.hints.client import OpenAIChatClient, OpenAIClientConfig
+from h2sd.hints.generate import HintGenerationConfig, run_hint_generation
+from h2sd.tasks import get_task
 
 ROOT = Path(__file__).resolve().parents[1]
 ANSWER = "123456456123234561561234345612612345"
@@ -138,7 +138,7 @@ def test_failed_hint_replacement_does_not_leave_an_old_training_set(tmp_path: Pa
 @pytest.mark.parametrize("task", ["sudoku", "calcudoku", "arrowmaze", "math"])
 @pytest.mark.parametrize("evaluate", [False, True])
 def test_launcher_arguments_compose_with_hydra(task: str, evaluate: bool) -> None:
-    script = "evaluate_hhsd.sh" if evaluate else "train_hhsd.sh"
+    script = "evaluate_h2sd.sh" if evaluate else "train_h2sd.sh"
     data_root = "/datasets/fixture [data], with=spaces"
     model_path = "/models/fixture [model], with=spaces"
     arguments = [
@@ -149,11 +149,11 @@ def test_launcher_arguments_compose_with_hydra(task: str, evaluate: bool) -> Non
     if evaluate:
         arguments += ["--resume-from", "/checkpoints/global_step_5"]
     result = subprocess.run(arguments, check=True, capture_output=True, text=True,
-                            env={**os.environ, "HHSD_RUN_ID": "fixture"})
+                            env={**os.environ, "H2SD_RUN_ID": "fixture"})
     command = shlex.split(result.stdout.splitlines()[-1])
-    overrides = command[command.index("--config-name=hhsd") + 1:]
+    overrides = command[command.index("--config-name=h2sd") + 1:]
     with initialize_config_dir(config_dir=str(ROOT / "verl/trainer/config"), version_base=None):
-        config = compose(config_name="hhsd", overrides=overrides)
+        config = compose(config_name="h2sd", overrides=overrides)
         # Disabled reward-model backends deliberately retain unused `???`
         # placeholders. Check mandatory values only in the active H²SD nodes.
         for node in ("data", "actor_rollout_ref", "algorithm", "trainer", "reward_manager"):

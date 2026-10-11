@@ -5,9 +5,9 @@ from pathlib import Path
 
 import pytest
 
-import hhsd
-from hhsd.tasks import compute_score, get_task
-from hhsd.tasks.base import load_prompt
+import h2sd
+from h2sd.tasks import compute_score, get_task
+from h2sd.tasks.base import load_prompt
 
 
 @pytest.mark.parametrize(
@@ -112,7 +112,7 @@ def test_task_prompts_are_file_backed_and_used_by_generators() -> None:
 def test_self_teacher_templates_render_the_hint_without_ground_truth(task_name: str) -> None:
     template_path = (
         Path(__file__).resolve().parents[1]
-        / "hhsd"
+        / "h2sd"
         / "prompts"
         / "self_teacher"
         / f"{task_name}_user.txt"
@@ -123,6 +123,6 @@ def test_self_teacher_templates_render_the_hint_without_ground_truth(task_name: 
     assert "ground_truth" not in template
 
 
-def test_hhsd_is_a_regular_versioned_package() -> None:
-    assert hhsd.__file__
-    assert hhsd.__version__ == "0.1.0"
+def test_h2sd_is_a_regular_versioned_package() -> None:
+    assert h2sd.__file__
+    assert h2sd.__version__ == "0.1.0"

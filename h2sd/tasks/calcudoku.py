@@ -7,7 +7,7 @@ import random
 import re
 from typing import Any
 
-from hhsd.tasks.base import TaskAdapter, load_prompt
+from h2sd.tasks.base import TaskAdapter, load_prompt
 
 
 def _make_latin_square(rng: random.Random, size: int) -> list[list[int]]:

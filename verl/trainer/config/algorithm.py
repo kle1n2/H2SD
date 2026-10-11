@@ -566,7 +566,7 @@ class RolloutCorrectionConfig(BaseConfig):
 
 @dataclass
 class RLSDConfig(BaseConfig):
-    """Internal RLSD-compatible configuration used by the public HHSD method."""
+    """Internal RLSD-compatible configuration used by the public H2SD method."""
 
     teacher_source: str = "offline_hint"
     teacher_model_path: Optional[str] = None
@@ -588,7 +588,7 @@ class RLSDConfig(BaseConfig):
     # "right" keeps the prompt prefix, "left" keeps the suffix, "middle" keeps both ends.
     teacher_prompt_truncation: str = "right"
     include_ground_truth_answer: bool = False
-    # HHSD reads a verified, pre-generated top-level ``hint`` field. Training
+    # H2SD reads a verified, pre-generated top-level ``hint`` field. Training
     # never calls the hint-generation API.
     teacher_feedback_source: str = "offline"
     rephrase_correct_samples: bool = True

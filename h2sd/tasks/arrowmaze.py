@@ -6,7 +6,7 @@ import random
 import re
 from typing import Any
 
-from hhsd.tasks.base import TaskAdapter, load_prompt
+from h2sd.tasks.base import TaskAdapter, load_prompt
 
 ARROW_DIRECTIONS = {
     "↑": (-1, 0),

@@ -1439,7 +1439,7 @@ class RayPPOTrainer:
             # If we cannot parallelize, we should enable synchronous mode here, and launch a reward loop manager here
             # else for parallelize mode, we launch a reward worker for each rollout worker (in agent loop, not here)
             if not can_reward_loop_parallelize:
-                raise ValueError("HHSD requires reward_model.use_reward_loop=false.")
+                raise ValueError("H2SD requires reward_model.use_reward_loop=false.")
 
         # initialize WorkerGroup
         # NOTE: if you want to use a different resource pool for each role, which can support different parallel size,

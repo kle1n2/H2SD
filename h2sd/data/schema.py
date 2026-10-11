@@ -3,7 +3,7 @@ from __future__ import annotations
 from pathlib import Path
 from typing import Any
 
-from hhsd.tasks import get_task
+from h2sd.tasks import get_task
 
 RAW_REQUIRED_FIELDS = ("id", "task", "question", "ground_truth", "metadata")
 

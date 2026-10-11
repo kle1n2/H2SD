@@ -1,7 +1,7 @@
 # configs for the reward model
 
 # Whether to enable reward model. If False, we compute the reward only with the user-defined reward functions.
-# HHSD uses deterministic task verifiers and therefore disables the learned reward model.
+# H2SD uses deterministic task verifiers and therefore disables the learned reward model.
 # If False, the following parameters are not effective
 enable: False
 

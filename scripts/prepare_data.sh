@@ -17,10 +17,10 @@ fi
 
 for task_name in "${TASKS[@]}"; do
     if [[ "${task_name}" == "math" ]]; then
-        python -m hhsd.data.prepare_math --output-root "${OUTPUT_ROOT}"
+        python -m h2sd.data.prepare_math --output-root "${OUTPUT_ROOT}"
         continue
     fi
-    python -m hhsd.data.generate \
+    python -m h2sd.data.generate \
         --task "${task_name}" \
         --output-root "${OUTPUT_ROOT}" \
         --seed "${SEED}"

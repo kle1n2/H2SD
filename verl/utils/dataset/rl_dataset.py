@@ -117,7 +117,7 @@ class RLHFDataset(Dataset):
         self.tool_config_path = config.get("tool_config_path", None)
         self.tool_schemas = None
         if self.tool_config_path:
-            raise ValueError("HHSD datasets are single-turn and do not support tool_config_path.")
+            raise ValueError("H2SD datasets are single-turn and do not support tool_config_path.")
 
         self.num_workers = config.get("filter_overlong_prompts_workers", max(1, os.cpu_count() // 4))
         self.num_workers = min(self.num_workers, os.cpu_count()) if self.num_workers is not None else None

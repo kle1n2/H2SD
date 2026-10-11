@@ -17,7 +17,7 @@ import re
 import signal
 from typing import Optional
 
-from hhsd.tasks.math_normalize import normalize_final_answer
+from h2sd.tasks.math_normalize import normalize_final_answer
 
 try:
     from math_verify import parse as mv_parse, verify as mv_verify

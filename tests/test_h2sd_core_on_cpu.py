@@ -9,7 +9,7 @@ from verl.trainer.config import AlgoConfig, RLSDConfig
 from verl.trainer.ppo.core_algos import compute_rlsd_advantage, compute_self_distillation_loss
 
 
-class HHSDCoreTest(unittest.TestCase):
+class H2SDCoreTest(unittest.TestCase):
     def test_wrong_samples_skip_pg_and_are_counted_for_reverse_kl(self):
         response_mask = torch.ones((4, 3), dtype=torch.float32)
         token_level_rewards = torch.tensor(

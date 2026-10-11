@@ -6,9 +6,9 @@ from pathlib import Path
 import pandas as pd
 import pytest
 
-from hhsd.data.generate import generate_dataset
-from hhsd.data.io import read_jsonl
-from hhsd.data.schema import validate_raw_record
+from h2sd.data.generate import generate_dataset
+from h2sd.data.io import read_jsonl
+from h2sd.data.schema import validate_raw_record
 
 
 @pytest.mark.parametrize(
@@ -137,7 +137,7 @@ def test_sudoku_family_balances_sizes_difficulties_and_answer_formats(tmp_path: 
     rows = read_jsonl(tmp_path / "sudoku/raw/train.jsonl")
     buckets = Counter((row["metadata"]["rows"], row["metadata"]["difficulty_level"]) for row in rows)
     assert buckets == {(size, level): 2 for size in (6, 8) for level in (1, 2, 3)}
-    from hhsd.data.schema import build_parquet_row
+    from h2sd.data.schema import build_parquet_row
 
     for row in rows:
         size = row["metadata"]["rows"]

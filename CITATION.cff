@@ -4,11 +4,49 @@ title: "H²SD: Hybrid Hindsight Self-Distillation"
 type: software
 version: 0.1.0
 license: Apache-2.0
+repository-code: "https://github.com/kle1n2/H2SD"
 authors:
-  - name: Anonymous contributors
+  - family-names: Cai
+    given-names: Qiye
+  - family-names: Ma
+    given-names: Yichuan
+  - family-names: Li
+    given-names: Peiji
+  - family-names: Chen
+    given-names: Yongkang
+  - family-names: Guo
+    given-names: Qipeng
+  - family-names: Zou
+    given-names: Yicheng
+  - family-names: Li
+    given-names: Linyang
+  - family-names: Feng
+    given-names: Xiaocheng
+  - family-names: Qin
+    given-names: Bing
 preferred-citation:
   type: article
   title: "H²SD: Hybrid Hindsight Self-Distillation"
   year: 2026
+  journal: arXiv
+  doi: "10.48550/arXiv.2607.18955"
+  url: "https://arxiv.org/abs/2607.18955"
   authors:
-    - name: Anonymous authors
+    - family-names: Cai
+      given-names: Qiye
+    - family-names: Ma
+      given-names: Yichuan
+    - family-names: Li
+      given-names: Peiji
+    - family-names: Chen
+      given-names: Yongkang
+    - family-names: Guo
+      given-names: Qipeng
+    - family-names: Zou
+      given-names: Yicheng
+    - family-names: Li
+      given-names: Linyang
+    - family-names: Feng
+      given-names: Xiaocheng
+    - family-names: Qin
+      given-names: Bing

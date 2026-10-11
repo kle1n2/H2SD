@@ -7,7 +7,7 @@ PROJECT_ROOT="$(cd "${SCRIPT_DIR}/.." && pwd)"
 usage() {
   cat <<'EOF'
 Usage:
-  bash scripts/train_hhsd.sh \
+  bash scripts/train_h2sd.sh \
     --task {sudoku|calcudoku|arrowmaze|math} \
     --model-path PATH \
     --data-root PATH \
@@ -117,8 +117,8 @@ if ! [[ "${N_GPUS}" =~ ^[1-9][0-9]*$ && "${N_NODES}" =~ ^[1-9][0-9]*$ ]]; then
   exit 2
 fi
 
-COMMON_CONFIG="${PROJECT_ROOT}/configs/hhsd/common.yaml"
-TASK_CONFIG="${PROJECT_ROOT}/configs/hhsd/${TASK}.yaml"
+COMMON_CONFIG="${PROJECT_ROOT}/configs/h2sd/common.yaml"
+TASK_CONFIG="${PROJECT_ROOT}/configs/h2sd/${TASK}.yaml"
 
 declare -A CFG
 while IFS=$'\t' read -r key value; do
@@ -203,8 +203,8 @@ REPHRASE_USER_TEXT="$(<"${REPHRASE_USER_FILE}")"
 TEACHER_HINT_SYSTEM_TEXT="$(<"${TEACHER_HINT_SYSTEM_FILE}")"
 TEACHER_HINT_USER_TEXT="$(<"${TEACHER_HINT_USER_FILE}")"
 
-RUN_ID="${HHSD_RUN_ID:-$(date -u +%Y%m%d_%H%M%S)}"
-EXPERIMENT_NAME="HHSD-${TASK}-${RUN_ID}"
+RUN_ID="${H2SD_RUN_ID:-$(date -u +%Y%m%d_%H%M%S)}"
+EXPERIMENT_NAME="H2SD-${TASK}-${RUN_ID}"
 RUN_ROOT="${OUTPUT_ROOT%/}/${TASK}/${RUN_ID}"
 
 HYDRA_ARGS=(
@@ -248,8 +248,8 @@ HYDRA_ARGS=(
   "algorithm.rlsd.teacher_hint_user_template=$(json_quote "${TEACHER_HINT_USER_TEXT}")"
   "reward_manager.name=naive"
   "reward_model.use_reward_loop=false"
-  "trainer.project_name=HHSD"
-  "trainer.group_name=HHSD"
+  "trainer.project_name=H2SD"
+  "trainer.group_name=H2SD"
   "trainer.experiment_name=${EXPERIMENT_NAME}"
   "trainer.n_gpus_per_node=${N_GPUS}"
   "trainer.nnodes=${N_NODES}"
@@ -312,7 +312,7 @@ COMMAND=(
   "${HYDRA_OVERRIDES[@]}"
 )
 
-echo "HHSD task: ${TASK}"
+echo "H2SD task: ${TASK}"
 echo "Train data: ${TRAIN_FILE}"
 echo "Validation data: ${VAL_FILE}"
 echo "Output: ${RUN_ROOT}"
@@ -332,6 +332,6 @@ VALIDATION_ARGS=(--task "${TASK}" --data-root "${DATA_ROOT}")
 if [[ "${EVAL_ONLY}" == "true" ]]; then
   VALIDATION_ARGS+=(--eval-only)
 fi
-python -m hhsd.data.validate "${VALIDATION_ARGS[@]}"
+python -m h2sd.data.validate "${VALIDATION_ARGS[@]}"
 mkdir -p "${RUN_ROOT}"
 exec "${COMMAND[@]}"

@@ -4,7 +4,7 @@ import random
 import re
 from typing import Any
 
-from hhsd.tasks.base import TaskAdapter, load_prompt
+from h2sd.tasks.base import TaskAdapter, load_prompt
 
 
 def _pattern(row: int, col: int, size: int, box_rows: int, box_cols: int) -> int:

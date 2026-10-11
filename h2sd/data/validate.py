@@ -7,7 +7,7 @@ import sys
 from pathlib import Path
 from typing import Any
 
-from hhsd.tasks import TASKS, get_task
+from h2sd.tasks import TASKS, get_task
 
 
 def validate_dataset(
@@ -76,7 +76,7 @@ def validate_dataset(
                         verified_hints += 1
         raw_path = path.parent / "raw" / f"{split}.jsonl"
         if raw_path.is_file():
-            from hhsd.data.io import read_jsonl
+            from h2sd.data.io import read_jsonl
 
             raw_questions = {record["question"] for record in read_jsonl(raw_path)}
             if not questions[split].issubset(raw_questions):

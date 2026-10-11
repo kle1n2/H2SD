@@ -6,9 +6,9 @@ from collections.abc import Iterable
 from pathlib import Path
 from typing import Any
 
-from hhsd.data.io import read_jsonl, sha256_text, write_json, write_jsonl
-from hhsd.data.schema import write_test_parquet, write_train_parquet
-from hhsd.tasks.math import score_math
+from h2sd.data.io import read_jsonl, sha256_text, write_json, write_jsonl
+from h2sd.data.schema import write_test_parquet, write_train_parquet
+from h2sd.tasks.math import score_math
 
 SOURCES = {
     "math_dapo": ("BytedTsinghua-SIA/DAPO-Math-17k", None, "train"),
@@ -155,7 +155,7 @@ def main(argv: list[str] | None = None) -> int:
     result = prepare_math(args.output_root, sources, args.force, args.revision, args.train_limit)
     print(result)
     if not result["train_parquet_ready"]:
-        print("Generate verified hints with python -m hhsd.hints.generate --task math --data-root OUTPUT_ROOT")
+        print("Generate verified hints with python -m h2sd.hints.generate --task math --data-root OUTPUT_ROOT")
     return 0
 
 

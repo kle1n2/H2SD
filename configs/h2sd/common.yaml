@@ -1,5 +1,5 @@
 {
-  "config_name": "hhsd",
+  "config_name": "h2sd",
   "rollout_backend": "sglang",
   "learning_rate": "5e-6",
   "rollout_n": 8,

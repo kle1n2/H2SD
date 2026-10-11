@@ -1,14 +1,32 @@
 # H²SD：Hybrid Hindsight Self-Distillation
 
-[English](README.md)
+[论文](https://arxiv.org/abs/2607.18955) · [English](README.md)
 
-支持 Sudoku、Calcudoku、Arrow Maze 和数学推理训练。本仓库只包含代码、配置和提示词；数据集、生成的 hint 和模型权重在使用时准备。
+**Qiye Cai**、**Yichuan Ma**、Peiji Li、Yongkang Chen、Qipeng Guo、Yicheng Zou、Linyang Li、Xiaocheng Feng、Bing Qin
 
-## 安装环境
+[方法概览](#方法概览) · [使用说明](#使用说明) · [引用](#引用)
+
+## 方法概览
+
+**H²SD（Hybrid Hindsight Self-Distillation，混合后见自蒸馏）**根据回答是否正确，为自教师分配不同的监督角色。结果奖励能够判断回答对错，却难以区分各个推理 token 的贡献。H²SD 同时根据验证结果选择教师的特权上下文和学生的更新方式：
+
+- **成功回答：**将经过验证的学生回答和重述指令提供给教师。教师对原始回答的 token 打分，通过调整更新幅度细化信用分配，保留由奖励决定的更新方向；教师无需生成新的改写回答。
+- **失败回答：**将验证通过的参考 hint 提供给教师，通过学生到教师的 reverse KL 蒸馏，为错误推理提供分布层面的纠正信号。
+
+![H²SD 方法框架：成功轨迹采用 token 级信用分配，失败轨迹采用 hint 条件下的 reverse KL 纠正。](figs/h2sd-overview.png)
+
+[论文](https://arxiv.org/abs/2607.18955)以 Qwen3-30B-A3B-Instruct-2507 为基础模型，在 Sudoku、Calcudoku 和 Arrow Maze 上取得了所比较的 RLVR 与自蒸馏方法中最高的总体准确率。本仓库实现两条路径的训练流程，并提供数学推理的数据准备和评估入口。数据集、生成的 hint 和模型权重在使用时准备。
+
+## 使用说明
+
+### 安装环境
 
 环境：Python 3.12.12、CUDA 12.8、PyTorch 2.8.0、Transformers 4.56.1、SGLang 0.5.2、Ray 2.53.0。以下命令在仓库根目录执行。
 
 ```bash
+git clone https://github.com/kle1n2/H2SD.git
+cd H2SD
+
 conda env create -f environment.yml
 conda activate h2sd
 python -m pip install -e '.[train]' -r requirements/gpu-cu128.txt
@@ -18,7 +36,7 @@ python -m pip check
 
 FlashAttention 编译需要 CUDA toolkit 和 C/C++ 编译器。仅使用 CPU 准备数据和 hint 时，安装 `python -m pip install -e .` 即可。
 
-## 准备数据集
+### 准备数据集
 
 ```bash
 export DATA_ROOT="$PWD/generated-data"
@@ -39,14 +57,14 @@ bash scripts/prepare_data.sh all "$DATA_ROOT" 42
 自定义数量：
 
 ```bash
-python -m hhsd.data.generate --task sudoku --output-root "$DATA_ROOT" \
+python -m h2sd.data.generate --task sudoku --output-root "$DATA_ROOT" \
   --seed 42 --train-count 1500 --test-count 800
 ```
 
 Math 训练默认直接读取官方 [BytedTsinghua-SIA/DAPO-Math-17k](https://huggingface.co/datasets/BytedTsinghua-SIA/DAPO-Math-17k)，去除重复题目后生成并验证 hint；三个验证集分别获取。使用已有本地文件：
 
 ```bash
-python -m hhsd.data.prepare_math --output-root "$DATA_ROOT" \
+python -m h2sd.data.prepare_math --output-root "$DATA_ROOT" \
   --source-root /path/to/math-sources
 ```
 
@@ -54,7 +72,7 @@ python -m hhsd.data.prepare_math --output-root "$DATA_ROOT" \
 
 每个任务输出 `raw/train.jsonl`、`raw/test.jsonl`、`test.parquet` 和 `data_manifest.json`。`test.parquet` 用于验证/评估；Math 还输出三个独立的 `val_benchmarks` 文件。已有目录禁止覆盖，需要换新目录或显式使用 `--force`。
 
-## 生成并验证 hint
+### 生成并验证 hint
 
 ```bash
 export HINT_API_BASE_URL=https://your-provider.example/v1
@@ -62,7 +80,7 @@ export HINT_API_KEY=your-api-key
 export HINT_MODEL=kimi-k2.6
 
 for task in sudoku calcudoku arrowmaze math; do
-  python -m hhsd.hints.generate --task "$task" --data-root "$DATA_ROOT"
+  python -m h2sd.hints.generate --task "$task" --data-root "$DATA_ROOT"
 done
 ```
 
@@ -73,14 +91,14 @@ API 只接收题目和 hint 指令，标准答案用于本地验证。只有所�
 日志保存在 `hints/`，溯源信息保存在 `hint_manifest.json`。相同参数再次运行会续接；`--no-resume` 重建 hint 和训练集。题目、提示词或参数改变时需使用新目录或 `--no-resume`。
 
 ```bash
-python -m hhsd.data.validate --task all --data-root "$DATA_ROOT" --verify-hints
+python -m h2sd.data.validate --task all --data-root "$DATA_ROOT" --verify-hints
 ```
 
-## 训练
+### 训练
 
 ```bash
 export MODEL_PATH=/path/to/Qwen3-30B-A3B-Instruct-2507
-bash scripts/train_hhsd.sh --task sudoku --model-path "$MODEL_PATH" \
+bash scripts/train_h2sd.sh --task sudoku --model-path "$MODEL_PATH" \
   --data-root "$DATA_ROOT" --output-root "$PWD/outputs" --n-gpus 8
 ```
 
@@ -100,25 +118,46 @@ Math 的问题批次和 mini-batch 均为 4、学习率 1e-6，使用不除以�
 --override trainer.test_freq=1 --override trainer.save_freq=1
 ```
 
-## 评估和恢复
+### 评估和恢复
 
 Checkpoint 位于 `outputs/<task>/<run-id>/checkpoints/global_step_N/`，根据训练期间记录的 greedy 验证分数选择。
 
 ```bash
-bash scripts/evaluate_hhsd.sh --task sudoku --model-path "$MODEL_PATH" \
+bash scripts/evaluate_h2sd.sh --task sudoku --model-path "$MODEL_PATH" \
   --resume-from /path/to/checkpoints/global_step_10 \
   --data-root "$DATA_ROOT" --output-root "$PWD/outputs/eval" --n-gpus 8
 ```
 
 逻辑评估每题生成一条 greedy 回答。Math 训练期间每题使用一条 greedy 验证回答，单独评估每题采样 16 条、温度 1.0；可以显式覆盖采样参数。验证器分别输出三个 Math 验证集的接受率。评估不会更新模型。
 
-读取原生分片 checkpoint 时保持初始模型和相同并行布局；恢复训练使用 `--resume-from`，`--model-path` 仍指向初始模型，以保持冻结教师。设置 `HHSD_RUN_ID` 可复用运行目录。
+读取原生分片 checkpoint 时保持初始模型和相同并行布局；恢复训练使用 `--resume-from`，`--model-path` 仍指向初始模型，以保持冻结教师。设置 `H2SD_RUN_ID` 可复用运行目录。
 
 `actor/huggingface/` 默认只含配置和 tokenizer 文件。需要保存完整 Hugging Face 权重时追加 `--override 'actor_rollout_ref.actor.checkpoint.save_contents=[model,optimizer,extra,hf_model]'`。通过 `trainer.max_actor_ckpt_to_keep` 限制保留数量。
 
-## 检查
+### 检查
 
 ```bash
 python -m pytest tests
-bash -n scripts/train_hhsd.sh scripts/prepare_data.sh scripts/evaluate_hhsd.sh
+bash -n scripts/train_h2sd.sh scripts/prepare_data.sh scripts/evaluate_h2sd.sh
 ```
+
+## 引用
+
+如果本工作对你的研究有帮助，请引用：
+
+```bibtex
+@article{cai2026h2sd,
+  title={H$^2$SD: Hybrid Hindsight Self-Distillation},
+  author={Cai, Qiye and Ma, Yichuan and Li, Peiji and Chen, Yongkang and Guo, Qipeng and Zou, Yicheng and Li, Linyang and Feng, Xiaocheng and Qin, Bing},
+  journal={arXiv preprint arXiv:2607.18955},
+  year={2026},
+  eprint={2607.18955},
+  archivePrefix={arXiv},
+  primaryClass={cs.LG},
+  url={https://arxiv.org/abs/2607.18955}
+}
+```
+
+## 许可证
+
+代码使用 Apache-2.0 许可证。第三方组件的归属和许可信息见 [LICENSE](LICENSE)、[NOTICE](NOTICE) 和 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。

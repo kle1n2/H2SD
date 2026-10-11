@@ -18,7 +18,7 @@ rjob submit \
   --nodes "${N_NODES}" \
   --gpus-per-node "${N_GPUS_PER_NODE}" \
   -- \
-  bash "${REPO_MOUNT}/scripts/train_hhsd.sh" \
+  bash "${REPO_MOUNT}/scripts/train_h2sd.sh" \
     --task "${TASK}" \
     --model-path "${MODEL_PATH}" \
     --data-root "${DATA_ROOT}" \

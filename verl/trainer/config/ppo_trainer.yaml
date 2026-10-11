@@ -208,7 +208,7 @@ trainer:
   project_name: verl_examples
 
   # Experiment name for run identification in tracking tools
-  experiment_name: hhsd
+  experiment_name: h2sd
 
   # Logging backends to use: "console", "wandb", etc.
   logger: ["console", "wandb"]

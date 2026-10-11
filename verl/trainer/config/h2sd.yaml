@@ -2,7 +2,7 @@ defaults:
   - ppo_trainer
   - _self_
 
-# Public method name: HHSD.  The internal ``rlsd`` namespace is retained for
+# Public method name: H2SD.  The internal ``rlsd`` namespace is retained for
 # compatibility with the verified training implementation.
 max_model_len: 32768
 
@@ -115,8 +115,8 @@ reward_model:
   use_reward_loop: false
 
 trainer:
-  project_name: HHSD
-  group_name: HHSD
+  project_name: H2SD
+  group_name: H2SD
   logger: [console]
   n_gpus_per_node: 8
   nnodes: 1

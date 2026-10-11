@@ -2,11 +2,11 @@ from __future__ import annotations
 
 from typing import Any
 
-from hhsd.tasks.arrowmaze import ARROWMAZE
-from hhsd.tasks.base import TaskAdapter
-from hhsd.tasks.calcudoku import CALCUDOKU
-from hhsd.tasks.sudoku import SUDOKU, SUDOKU6X6, SUDOKU8X8
-from hhsd.tasks.math import MATH
+from h2sd.tasks.arrowmaze import ARROWMAZE
+from h2sd.tasks.base import TaskAdapter
+from h2sd.tasks.calcudoku import CALCUDOKU
+from h2sd.tasks.sudoku import SUDOKU, SUDOKU6X6, SUDOKU8X8
+from h2sd.tasks.math import MATH
 
 TASKS = (SUDOKU, CALCUDOKU, ARROWMAZE, MATH)
 _TASK_BY_ALIAS = {alias: task for task in (*TASKS, SUDOKU6X6, SUDOKU8X8) for alias in task.aliases}

@@ -8,9 +8,9 @@ ROOT = Path(__file__).resolve().parents[1]
 TASKS = {"sudoku", "calcudoku", "arrowmaze", "math"}
 
 
-class HHSDConfigTest(unittest.TestCase):
+class H2SDConfigTest(unittest.TestCase):
     def test_public_task_configs_only_expose_four_tasks(self):
-        config_dir = ROOT / "configs" / "hhsd"
+        config_dir = ROOT / "configs" / "h2sd"
         task_configs = {path.stem for path in config_dir.glob("*.yaml")} - {"common"}
         self.assertEqual(task_configs, TASKS)
 
@@ -18,12 +18,12 @@ class HHSDConfigTest(unittest.TestCase):
             with self.subTest(task=task):
                 payload = json.loads((config_dir / f"{task}.yaml").read_text(encoding="utf-8"))
                 self.assertEqual(payload["task"], task)
-                self.assertTrue(payload["rephrase_system_prompt"].startswith("hhsd/prompts/rephrase/"))
-                self.assertTrue(payload["teacher_hint_system_prompt"].startswith("hhsd/prompts/self_teacher/"))
+                self.assertTrue(payload["rephrase_system_prompt"].startswith("h2sd/prompts/rephrase/"))
+                self.assertTrue(payload["teacher_hint_system_prompt"].startswith("h2sd/prompts/self_teacher/"))
 
-    def test_hhsd_defaults_match_the_offline_training_protocol(self):
+    def test_h2sd_defaults_match_the_offline_training_protocol(self):
         config = yaml.safe_load(
-            (ROOT / "verl" / "trainer" / "config" / "hhsd.yaml").read_text(encoding="utf-8")
+            (ROOT / "verl" / "trainer" / "config" / "h2sd.yaml").read_text(encoding="utf-8")
         )
         rlsd = config["algorithm"]["rlsd"]
         distillation = config["actor_rollout_ref"]["actor"]["self_distillation"]

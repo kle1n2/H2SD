@@ -2,11 +2,11 @@ from __future__ import annotations
 
 from typing import Any
 
-from hhsd.tasks.base import TaskAdapter
+from h2sd.tasks.base import TaskAdapter
 
 
 def score_math(solution_str: str, ground_truth: Any, extra_info: dict[str, Any] | None = None) -> dict[str, Any]:
-    from hhsd.tasks.math_verifier import verify
+    from h2sd.tasks.math_verifier import verify
 
     correct, pred = verify(solution_str, str(ground_truth))
     score = float(correct)
@@ -16,7 +16,7 @@ def score_math(solution_str: str, ground_truth: Any, extra_info: dict[str, Any] 
 
 
 def _prepare_required(split: str, seed: int, count: int, seen: set[str]) -> list[dict[str, Any]]:
-    raise ValueError("Use python -m hhsd.data.prepare_math to prepare mathematical datasets")
+    raise ValueError("Use python -m h2sd.data.prepare_math to prepare mathematical datasets")
 
 
 MATH = TaskAdapter(

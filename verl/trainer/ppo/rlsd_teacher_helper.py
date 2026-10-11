@@ -1,6 +1,6 @@
-"""HHSD privileged-teacher input construction.
+"""H2SD privileged-teacher input construction.
 
-The public HHSD pipeline is deliberately offline during training: successful
+The public H2SD pipeline is deliberately offline during training: successful
 rollouts are rephrased, while unsuccessful rollouts consume the pre-generated
 top-level ``hint`` field.  This module never calls an external API.
 """
@@ -103,7 +103,7 @@ def _is_correct(batch: DataProto, idx: int, tokenizer: Any) -> bool:
     ground_truth = _extract_ground_truth(batch, idx)
     if not ground_truth:
         return False
-    from hhsd.tasks import compute_score
+    from h2sd.tasks import compute_score
 
     data_source = _pick_non_tensor(non_tensor.get("data_source", None), idx)
     extra_info = _pick_non_tensor(non_tensor.get("extra_info", None), idx)
@@ -142,7 +142,7 @@ def build_rlsd_teacher_inputs(
     teacher_hint_user_template: str,
     teacher_feedback_source: str = "offline",
 ) -> tuple[DataProto, dict[str, float], list[bool]]:
-    """Build teacher inputs for the two HHSD branches.
+    """Build teacher inputs for the two H2SD branches.
 
     Correct samples use the task-specific rephrase prompt.  Incorrect samples
     require a non-empty dataset ``hint`` and use the task-specific self-teacher
@@ -179,7 +179,7 @@ def build_rlsd_teacher_inputs(
     teacher_feedback_source = str(teacher_feedback_source or "offline").strip().lower()
     if teacher_feedback_source != "offline":
         raise ValueError(
-            "HHSD training only supports teacher_feedback_source='offline'; "
+            "H2SD training only supports teacher_feedback_source='offline'; "
             "generate and verify hints before training."
         )
     correct_per_sample: list[bool] = []
@@ -207,7 +207,7 @@ def build_rlsd_teacher_inputs(
             hint_text = _extract_offline_teacher_hint(batch, i)
             if not hint_text:
                 raise ValueError(
-                    "HHSD training requires a non-empty top-level 'hint' field "
+                    "H2SD training requires a non-empty top-level 'hint' field "
                     f"for sample index {i} (uid={uid!r})."
                 )
             sys_prompt = teacher_hint_system_prompt
@@ -216,7 +216,7 @@ def build_rlsd_teacher_inputs(
         data_source = _pick_non_tensor(batch.non_tensor_batch.get("data_source"), i)
         if str(data_source) == "sudoku":
             import re
-            from hhsd.tasks.base import load_prompt
+            from h2sd.tasks.base import load_prompt
 
             match = re.search(r"\b(6|8)x\1\b", prompt_text)
             if match is None:
