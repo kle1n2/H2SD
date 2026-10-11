@@ -1,0 +1,129 @@
+defaults:
+  - ppo_trainer
+  - _self_
+
+# Public method name: HHSD.  The internal ``rlsd`` namespace is retained for
+# compatibility with the verified training implementation.
+max_model_len: 32768
+
+data:
+  train_batch_size: 8
+  seed: 42
+  max_prompt_length: 1024
+  max_response_length: 31744
+  use_processor: false
+  filter_overlong_prompts: true
+  truncation: error
+  apply_chat_template_kwargs:
+    enable_thinking: true
+
+actor_rollout_ref:
+  actor:
+    ppo_mini_batch_size: 8
+    use_dynamic_bsz: true
+    ppo_max_token_len_per_gpu: 16384
+    policy_loss:
+      loss_mode: vanilla
+    optim:
+      lr: 5.0e-6
+      weight_decay: 0.01
+      lr_warmup_steps: 0
+      lr_scheduler_type: constant
+    self_distillation:
+      full_logit_distillation: true
+      distillation_topk: 100
+      distillation_add_tail: true
+      pointwise_kl_clip: null
+      alpha: 1.0
+      is_clip: 2.0
+      teacher_enable_thinking: true
+    rlsd_reverse_kl_in_actor_teacher: true
+    ulysses_sequence_parallel_size: 4
+    fsdp_config:
+      model_dtype: bfloat16
+      mixed_precision:
+        param_dtype: bf16
+        reduce_dtype: fp32
+        buffer_dtype: fp32
+  ref:
+    fsdp_config:
+      model_dtype: bfloat16
+      mixed_precision:
+        param_dtype: bf16
+        reduce_dtype: fp32
+        buffer_dtype: fp32
+  rollout:
+    name: sglang
+    n: 8
+    calculate_log_probs: true
+    prompt_length: 1024
+    response_length: 31744
+    max_model_len: 32768
+    tensor_model_parallel_size: 4
+    gpu_memory_utilization: 0.7
+    max_num_batched_tokens: 4096
+    max_num_seqs: 128
+    dtype: bfloat16
+    agent:
+      num_workers: 8
+
+critic:
+  model:
+    fsdp_config:
+      model_dtype: bfloat16
+      mixed_precision:
+        param_dtype: bf16
+        reduce_dtype: fp32
+        buffer_dtype: fp32
+
+algorithm:
+  adv_estimator: rlsd
+  norm_adv_by_std_in_grpo: true
+  use_kl_in_reward: false
+  rlsd:
+    teacher_source: offline_hint
+    epsilon_w: 0.2
+    mixing_coef_init: 1.0
+    mixing_coef_final: 1.0
+    mixing_coef_decay_steps: 1
+    teacher_sync_steps: 0
+    teacher_frozen_between_sync: true
+    feedback_source_mode: offline_hint
+    teacher_max_prompt_length: 16384
+    teacher_max_response_length: 16384
+    teacher_prompt_truncation: right
+    include_ground_truth_answer: false
+    teacher_feedback_source: offline
+    rephrase_correct_samples: true
+    rephrase_system_prompt: ""
+    rephrase_user_template: ""
+    teacher_hint_system_prompt: ""
+    teacher_hint_user_template: ""
+    privileged_mode_weights:
+      feedback: 0.0
+      hint: 1.0
+      gts: 0.0
+    wrong_update_mode: reverse_kl
+    correct_update_mode: rlsd
+    reverse_kl_coef: 1.0
+    teacher_in_actor_worker: true
+
+reward_manager:
+  name: naive
+
+reward_model:
+  use_reward_loop: false
+
+trainer:
+  project_name: HHSD
+  group_name: HHSD
+  logger: [console]
+  n_gpus_per_node: 8
+  nnodes: 1
+  total_epochs: 15
+  val_before_train: false
+  val_only: false
+  test_freq: 5
+  save_freq: 10
+  max_actor_ckpt_to_keep: null
+  use_legacy_worker_impl: enable

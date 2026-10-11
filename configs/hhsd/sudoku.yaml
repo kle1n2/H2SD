@@ -1,0 +1,9 @@
+{
+  "task": "sudoku",
+  "train_batch_size": 8,
+  "ppo_mini_batch_size": 8,
+  "rephrase_system_prompt": "hhsd/prompts/rephrase/sudoku6x6_system.txt",
+  "rephrase_user_template": "hhsd/prompts/rephrase/user_template.txt",
+  "teacher_hint_system_prompt": "hhsd/prompts/self_teacher/sudoku6x6_system.txt",
+  "teacher_hint_user_template": "hhsd/prompts/self_teacher/sudoku6x6_user.txt"
+}

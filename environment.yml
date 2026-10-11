@@ -1,0 +1,15 @@
+name: h2sd
+channels:
+  - conda-forge
+dependencies:
+  - python=3.12.12
+  - pip=25.3
+  - setuptools=80.9.0
+  - wheel=0.45.1
+  - pip:
+      - -r requirements/dev.txt
+
+# Install requirements/base.txt and requirements/gpu-cu128.txt together
+# after creating this environment, then build FlashAttention. This avoids
+# installing an unpinned PyTorch through the base packages first.
+# For data and hint generation only, use requirements/data.txt instead.

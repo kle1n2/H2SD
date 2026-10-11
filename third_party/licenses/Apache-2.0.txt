@@ -1,0 +1,5 @@
+The H2SD distribution includes software licensed under the Apache License,
+Version 2.0. The complete, unmodified license text is distributed at the
+repository root in `LICENSE`.
+
+Source: https://www.apache.org/licenses/LICENSE-2.0.txt

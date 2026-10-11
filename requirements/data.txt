@@ -1,0 +1,7 @@
+# CPU-only problem generation, hint API calls, and Parquet validation.
+httpx==0.28.1
+numpy==1.26.4
+pandas==2.3.3
+pyarrow==22.0.0
+datasets==4.4.2
+math-verify==0.8.0

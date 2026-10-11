@@ -1,0 +1,43 @@
+[build-system]
+requires = ["setuptools>=75", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "h2sd"
+version = "0.1.0"
+description = "H²SD: Hybrid Hindsight Self-Distillation"
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+license = {file = "LICENSE"}
+authors = [{name = "H2SD contributors"}]
+keywords = ["self-distillation", "rlvr", "reinforcement-learning", "reasoning"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "License :: OSI Approved :: Apache Software License",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dynamic = ["dependencies", "optional-dependencies"]
+
+[tool.setuptools.dynamic]
+dependencies = {file = ["requirements/data.txt"]}
+optional-dependencies = {train = {file = ["requirements/base.txt"]}}
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["hhsd*", "verl*"]
+
+[tool.setuptools.package-data]
+verl = ["py.typed", "version/*", "trainer/config/*.yaml", "trainer/config/**/*.yaml"]
+hhsd = ["**/*.txt", "**/*.yaml"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP"]

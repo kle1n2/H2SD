@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite the H²SD paper."
+title: "H²SD: Hybrid Hindsight Self-Distillation"
+type: software
+version: 0.1.0
+license: Apache-2.0
+authors:
+  - name: Anonymous contributors
+preferred-citation:
+  type: article
+  title: "H²SD: Hybrid Hindsight Self-Distillation"
+  year: 2026
+  authors:
+    - name: Anonymous authors

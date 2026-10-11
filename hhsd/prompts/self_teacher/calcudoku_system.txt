@@ -1,0 +1,1 @@
+Always show a clear, concise reasoning process before the final answer. Put the final Calcudoku grid at the very end wrapped in double square brackets.

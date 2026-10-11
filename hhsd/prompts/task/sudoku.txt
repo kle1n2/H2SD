@@ -1,0 +1,3 @@
+Solve the following {size}x{size} Sudoku puzzle.
+
+Puzzle: {puzzle}

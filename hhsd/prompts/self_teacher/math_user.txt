@@ -1,0 +1,7 @@
+{prompt}
+
+Reference solution guidance:
+{hint_text}
+
+Now solve the problem from the beginning. End with the final answer on its own line in exactly this format:
+Answer: <answer>

@@ -1,0 +1,14 @@
+--extra-index-url https://download.pytorch.org/whl/cu128
+
+# Install this file before FlashAttention; see README.md.
+torch==2.8.0+cu128
+torchaudio==2.8.0+cu128
+torchvision==0.23.0+cu128
+torchdata==0.11.0
+liger-kernel==0.6.4
+# The vendored async rollout enables the memory saver unconditionally.
+sglang[srt,openai,torch-memory-saver]==0.5.2
+ninja==1.13.0
+
+# The validated environment used flash-attn 2.6.3 built for CUDA 12.8 and
+# PyTorch 2.8. Install it separately with --no-build-isolation.

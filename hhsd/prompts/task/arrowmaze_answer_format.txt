@@ -1,0 +1,8 @@
+Additional requirement: The complete maze grid should be provided in a Python code block at the end of your answer. The code block should only contain a 2D array, for example:
+```python
+[
+  ["←","↓",...],
+  ["←","↑",...],
+  ...
+]
+```

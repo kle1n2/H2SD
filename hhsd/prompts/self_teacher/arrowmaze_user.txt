@@ -1,0 +1,6 @@
+{prompt}
+
+Here's the correct solution:
+{hint_text}
+
+Now, solve the Arrow Maze from the beginning. End with a Python code block containing only the complete 2D array of strings.

@@ -1,0 +1,1 @@
+Always show a clear, concise reasoning process before the final answer. Put the final complete maze grid at the very end in a Python code block. The code block must contain only a 2D array of strings.

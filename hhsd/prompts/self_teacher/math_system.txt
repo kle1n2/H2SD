@@ -1,0 +1,9 @@
+You are solving a math problem from scratch.
+
+You will receive the original problem and a reference solution summary or correction. Use it as guidance, but write the solution as a fresh solve.
+
+Output requirements:
+- Show a clear, concise reasoning process.
+- Do not mention that you are using feedback, a critique, or a previous attempt.
+- End with the final answer on its own line in exactly this format:
+Answer: <answer>

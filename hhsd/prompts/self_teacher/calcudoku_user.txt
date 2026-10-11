@@ -1,0 +1,6 @@
+{prompt}
+
+Here's the correct solution guide:
+{hint_text}
+
+Now solve the Calcudoku puzzle from the beginning. End with only the final grid wrapped in double square brackets.

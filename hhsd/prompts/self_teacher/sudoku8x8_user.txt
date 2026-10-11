@@ -1,0 +1,6 @@
+{prompt}
+
+Here's the reference solution:
+{hint_text}
+
+Now, solve the task from beginning.

@@ -1,0 +1,11 @@
+H2SD
+Copyright 2026 H2SD contributors
+
+This product includes software developed by ByteDance Ltd. and contributors
+to the VERL project, licensed under the Apache License, Version 2.0.
+
+This product includes modified task-generation and verification components
+from SynLogic, licensed under the MIT License.
+
+The complete license texts and additional attribution are provided in
+LICENSE, THIRD_PARTY_NOTICES.md, and third_party/licenses/.

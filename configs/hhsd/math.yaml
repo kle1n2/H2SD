@@ -1,0 +1,12 @@
+{
+  "task": "math",
+  "train_batch_size": 4,
+  "ppo_mini_batch_size": 4,
+  "learning_rate": "1e-6",
+  "max_prompt_length": 4096,
+  "max_response_length": 28672,
+  "rephrase_system_prompt": "hhsd/prompts/rephrase/math_system.txt",
+  "rephrase_user_template": "hhsd/prompts/rephrase/user_template.txt",
+  "teacher_hint_system_prompt": "hhsd/prompts/self_teacher/math_system.txt",
+  "teacher_hint_user_template": "hhsd/prompts/self_teacher/math_user.txt"
+}

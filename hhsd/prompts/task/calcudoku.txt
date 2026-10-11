@@ -1,0 +1,12 @@
+Here is a Calcudoku puzzle. You have an N x N grid divided into regions. Each region has a target number and an operation. Fill the grid with numbers 1 through N so that no number repeats in any row, column, or region. For example, (1,1)(2,1)(3,1):12+ means the numbers in those cells must add up to 12.
+The size of the grid is {size}x{size}.
+{regions}
+
+Please provide each element in order from left to right, and from top to bottom, with each element separated by a space and each row separated by a comma. Ensure that your final answer is wrapped in double square brackets.
+
+For example, if the answer is:
+A B C
+D E F
+G H I
+
+please output [[A B C,D E F,G H I]].

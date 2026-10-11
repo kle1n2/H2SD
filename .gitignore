@@ -1,0 +1,51 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+build/
+dist/
+
+# Environments and local configuration
+.venv/
+venv/
+.env
+.env.*
+!.env.example
+
+# Generated datasets and hint corpora
+/data/
+/generated-data/
+*.jsonl
+*.parquet
+*.arrow
+
+# Training and evaluation artifacts
+outputs/
+checkpoints/
+tensorboard_log/
+wandb/
+ray_results/
+ray_spill/
+*.ckpt
+*.pt
+*.pth
+*.bin
+*.safetensors
+*.tfevents.*
+
+# Runtime caches
+.cache/
+core.*
+*.log
+*.pid
+
+# Editors and operating systems
+.idea/
+.vscode/
+.DS_Store
+*~
