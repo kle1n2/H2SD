@@ -1,12 +1,20 @@
-# H²SD：Hybrid Hindsight Self-Distillation
+<div align="center">
+  <h1>H²SD：Hybrid Hindsight Self-Distillation</h1>
+  <p>
+    <a href="https://arxiv.org/abs/2607.18955"><img src="https://img.shields.io/badge/Paper-A42C25?style=for-the-badge&amp;logo=arxiv&amp;logoColor=white" alt="论文"></a>&nbsp;&nbsp;
+    <a href="https://github.com/kle1n2/H2SD"><img src="https://img.shields.io/badge/H2SD-000000?style=for-the-badge&amp;logo=github&amp;logoColor=white" alt="GitHub"></a>
+  </p>
+  <p><a href="README.md">English</a></p>
+  <p>
+    <a href="#overview">📖 方法概览</a> •
+    <a href="#getting-started">✨ 使用说明</a> •
+    <a href="#citation">🎈 引用</a>
+  </p>
+</div>
 
-[论文](https://arxiv.org/abs/2607.18955) · [English](README.md)
+<a id="overview"></a>
 
-**Qiye Cai**、**Yichuan Ma**、Peiji Li、Yongkang Chen、Qipeng Guo、Yicheng Zou、Linyang Li、Xiaocheng Feng、Bing Qin
-
-[方法概览](#方法概览) · [使用说明](#使用说明) · [引用](#引用)
-
-## 方法概览
+## 📖 方法概览
 
 **H²SD（Hybrid Hindsight Self-Distillation，混合后见自蒸馏）**根据回答是否正确，为自教师分配不同的监督角色。结果奖励能够判断回答对错，却难以区分各个推理 token 的贡献。H²SD 同时根据验证结果选择教师的特权上下文和学生的更新方式：
 
@@ -17,7 +25,9 @@
 
 [论文](https://arxiv.org/abs/2607.18955)以 Qwen3-30B-A3B-Instruct-2507 为基础模型，在 Sudoku、Calcudoku 和 Arrow Maze 上取得了所比较的 RLVR 与自蒸馏方法中最高的总体准确率。本仓库实现两条路径的训练流程，并提供数学推理的数据准备和评估入口。数据集、生成的 hint 和模型权重在使用时准备。
 
-## 使用说明
+<a id="getting-started"></a>
+
+## ✨ 使用说明
 
 ### 安装环境
 
@@ -141,7 +151,9 @@ python -m pytest tests
 bash -n scripts/train_h2sd.sh scripts/prepare_data.sh scripts/evaluate_h2sd.sh
 ```
 
-## 引用
+<a id="citation"></a>
+
+## 🎈 引用
 
 如果本工作对你的研究有帮助，请引用：
 

@@ -1,13 +1,20 @@
-# H²SD: Hybrid Hindsight Self-Distillation
+<div align="center">
+  <h1>H²SD: Hybrid Hindsight Self-Distillation</h1>
+  <p>
+    <a href="https://arxiv.org/abs/2607.18955"><img src="https://img.shields.io/badge/Paper-A42C25?style=for-the-badge&amp;logo=arxiv&amp;logoColor=white" alt="Paper"></a>&nbsp;&nbsp;
+    <a href="https://github.com/kle1n2/H2SD"><img src="https://img.shields.io/badge/H2SD-000000?style=for-the-badge&amp;logo=github&amp;logoColor=white" alt="GitHub"></a>
+  </p>
+  <p><a href="README_zh.md">中文说明</a></p>
+  <p>
+    <a href="#overview">📖 Overview</a> •
+    <a href="#getting-started">✨ Getting Started</a> •
+    <a href="#citation">🎈 Citation</a>
+  </p>
+</div>
 
-[Paper](https://arxiv.org/abs/2607.18955) · [中文说明](README_zh.md)
+<a id="overview"></a>
 
-**Qiye Cai**, **Yichuan Ma**, Peiji Li, Yongkang Chen, Qipeng Guo,
-Yicheng Zou, Linyang Li, Xiaocheng Feng, Bing Qin
-
-[Overview](#overview) · [Getting Started](#getting-started) · [Citation](#citation)
-
-## Overview
+## 📖 Overview
 
 **H²SD (Hybrid Hindsight Self-Distillation)** improves reasoning by giving a
 self-teacher different roles after success and failure. A single outcome reward
@@ -32,7 +39,9 @@ the two-branch training pipeline and also provides mathematical reasoning data
 preparation and evaluation. Datasets, generated hints, and model weights are
 prepared separately.
 
-## Getting Started
+<a id="getting-started"></a>
+
+## ✨ Getting Started
 
 ### Environment Setup
 
@@ -207,7 +216,9 @@ python -m pytest tests
 bash -n scripts/train_h2sd.sh scripts/prepare_data.sh scripts/evaluate_h2sd.sh
 ```
 
-## Citation
+<a id="citation"></a>
+
+## 🎈 Citation
 
 If you use H²SD in your research, please cite our paper:
 
